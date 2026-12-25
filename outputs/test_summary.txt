@@ -1,0 +1,7 @@
+01. Valid variable declaration: expected=PARSING SUCCESS/0, actual=PARSING SUCCESS/0 => PASS
+02. Unknown keyword: expected=LEXICAL ERROR/1, actual=LEXICAL ERROR/1 => PASS
+03. Missing assignment operand: expected=SYNTAX ERROR/2, actual=SYNTAX ERROR/2 => PASS
+04. Invalid conditional structure: expected=SYNTAX ERROR/2, actual=SYNTAX ERROR/2 => PASS
+05. Nested conditional statement: expected=PARSING SUCCESS/0, actual=PARSING SUCCESS/0 => PASS
+06. Valid loop structure: expected=PARSING SUCCESS/0, actual=PARSING SUCCESS/0 => PASS
+RESULT: 6/6 mandatory tests passed.

@@ -1,0 +1,10 @@
+yo marks make 85
+if marks bigger than 50 then
+    if marks bigger than 80 then
+        show "Excellent"
+    otherwise
+        show "Passed"
+    end if
+otherwise
+    show "Try again"
+end if

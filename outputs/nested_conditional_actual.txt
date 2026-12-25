@@ -1,0 +1,79 @@
+===== SOURCE PROGRAM: nested_conditional.talk =====
+yo marks make 85
+if marks bigger than 50 then
+    if marks bigger than 80 then
+        show "Excellent"
+    otherwise
+        show "Passed"
+    end if
+otherwise
+    show "Try again"
+end if
+
+===== TOKEN STREAM =====
+DECLARE      'yo'               line=1   col=1
+IDENT        'marks'            line=1   col=4
+ASSIGN       'make'             line=1   col=10
+NUMBER       '85'               line=1   col=15
+EOL          '\\n'              line=1   col=17
+IF           'if'               line=2   col=1
+IDENT        'marks'            line=2   col=4
+GT           '>'                line=2   col=10
+NUMBER       '50'               line=2   col=22
+THEN         'then'             line=2   col=25
+EOL          '\\n'              line=2   col=29
+IF           'if'               line=3   col=5
+IDENT        'marks'            line=3   col=8
+GT           '>'                line=3   col=14
+NUMBER       '80'               line=3   col=26
+THEN         'then'             line=3   col=29
+EOL          '\\n'              line=3   col=33
+SHOW         'show'             line=4   col=9
+STRING       'Excellent'        line=4   col=14
+EOL          '\\n'              line=4   col=25
+ELSE         'otherwise'        line=5   col=5
+EOL          '\\n'              line=5   col=14
+SHOW         'show'             line=6   col=9
+STRING       'Passed'           line=6   col=14
+EOL          '\\n'              line=6   col=22
+END_IF       'end if'           line=7   col=5
+EOL          '\\n'              line=7   col=11
+ELSE         'otherwise'        line=8   col=1
+EOL          '\\n'              line=8   col=10
+SHOW         'show'             line=9   col=5
+STRING       'Try again'        line=9   col=10
+EOL          '\\n'              line=9   col=21
+END_IF       'end if'           line=10  col=1
+EOL          '\\n'              line=10  col=7
+EOF          ''                 line=11  col=1
+
+===== PARSING RESULT: PARSING SUCCESS =====
+
+===== ABSTRACT SYNTAX TREE (AST) =====
+Program
+  Declaration: marks
+    Number: 85
+  If
+    IfBranch
+      Relational: >
+        Identifier: marks
+        Number: 50
+      Block
+        If
+          IfBranch
+            Relational: >
+              Identifier: marks
+              Number: 80
+            Block
+              Output
+                String: Excellent
+          ElseBranch
+            Block
+              Output
+                String: Passed
+    ElseBranch
+      Block
+        Output
+          String: Try again
+
+[EXIT CODE: 0]

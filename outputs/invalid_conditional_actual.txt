@@ -1,0 +1,22 @@
+===== SOURCE PROGRAM: invalid_conditional.talk =====
+if age bigger than then
+    show "invalid"
+end if
+
+===== TOKEN STREAM =====
+IF           'if'               line=1   col=1
+IDENT        'age'              line=1   col=4
+GT           '>'                line=1   col=8
+THEN         'then'             line=1   col=20
+EOL          '\\n'              line=1   col=24
+SHOW         'show'             line=2   col=5
+STRING       'invalid'          line=2   col=10
+EOL          '\\n'              line=2   col=19
+END_IF       'end if'           line=3   col=1
+EOL          '\\n'              line=3   col=7
+EOF          ''                 line=4   col=1
+
+===== PARSING RESULT: SYNTAX ERROR =====
+Syntax error at line 1, column 20: expected expression operand, found THEN ('then')
+
+[EXIT CODE: 2]

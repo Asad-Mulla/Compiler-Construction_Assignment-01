@@ -1,0 +1,5 @@
+yo count make 0
+while count smaller than 3 do
+    show count
+    make count = count plus 1
+end loop

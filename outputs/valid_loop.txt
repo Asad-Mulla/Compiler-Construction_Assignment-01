@@ -1,0 +1,51 @@
+===== SOURCE PROGRAM: valid_loop.talk =====
+yo count make 0
+while count smaller than 3 do
+    show count
+    make count = count plus 1
+end loop
+
+===== TOKEN STREAM =====
+DECLARE      'yo'               line=1   col=1
+IDENT        'count'            line=1   col=4
+ASSIGN       'make'             line=1   col=10
+NUMBER       '0'                line=1   col=15
+EOL          '\\n'              line=1   col=16
+WHILE        'while'            line=2   col=1
+IDENT        'count'            line=2   col=7
+LT           '<'                line=2   col=13
+NUMBER       '3'                line=2   col=26
+DO           'do'               line=2   col=28
+EOL          '\\n'              line=2   col=30
+SHOW         'show'             line=3   col=5
+IDENT        'count'            line=3   col=10
+EOL          '\\n'              line=3   col=15
+ASSIGN       'make'             line=4   col=5
+IDENT        'count'            line=4   col=10
+EQUAL        '='                line=4   col=16
+IDENT        'count'            line=4   col=18
+PLUS         'plus'             line=4   col=24
+NUMBER       '1'                line=4   col=29
+EOL          '\\n'              line=4   col=30
+END_LOOP     'end loop'         line=5   col=1
+EOL          '\\n'              line=5   col=9
+EOF          ''                 line=6   col=1
+
+===== PARSING RESULT: PARSING SUCCESS =====
+
+===== ABSTRACT SYNTAX TREE (AST) =====
+Program
+  Declaration: count
+    Number: 0
+  While
+    Relational: <
+      Identifier: count
+      Number: 3
+    Block
+      Output
+        Identifier: count
+      Assignment: count
+        Binary: plus
+          Identifier: count
+          Number: 1
+0

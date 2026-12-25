@@ -1,0 +1,16 @@
+===== SOURCE PROGRAM: unknown_keyword.talk =====
+whenever age bigger than 18 then
+    show "adult"
+end if
+
+===== TOKEN STREAM =====
+SHOW         'show'             line=2   col=5
+STRING       'adult'            line=2   col=10
+EOL          '\\n'              line=2   col=17
+END_IF       'end if'           line=3   col=1
+EOL          '\\n'              line=3   col=7
+EOF          ''                 line=4   col=1
+
+===== PARSING RESULT: LEXICAL ERROR =====
+Lexical error at line 1, column 1: unknown command/keyword 'whenever'
+1

@@ -1,0 +1,3 @@
+whenever age bigger than 18 then
+    show "adult"
+end if
